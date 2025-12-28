@@ -1,0 +1,32 @@
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 16px;
+    margin-bottom: 24px;
+  
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  
+  .menu a {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+  
+    font-weight: 500;
+    font-size: 14px;
+    color: #3b2ed0;
+  
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .menu a:hover {
+    background-color: #f0efff;
+  }
+  
+  .menu a.active {
+    background-color: #3b2ed0;
+    color: #ffffff;
+  }

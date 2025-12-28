@@ -1,0 +1,37 @@
+<div class="container">
+    <div class="form-box">
+        <form (ngSubmit)="calcular()" #frm="ngForm">
+            <h2>Calculadora</h2>
+            <label for="numero1"> Número 1</label>
+            <input type="number" name="numero1" id="numero1" [(ngModel)]="numero1"/>
+
+            <label for="numero2"> Número 2</label>
+            <input type="number" name="numero2" id="numero2" [(ngModel)]="numero2"/>
+
+            <select name="operacao" [(ngModel)]="operacao" class="operacao-select" required>
+                <option value="somar">Somar</option>
+                <option value="subtrair">Subtrair</option>
+                <option value="multiplicar">Multiplicar</option>
+                <option value="dividir">Dividir</option>
+            </select>
+
+            <button type="submit">Calcular</button>
+        </form>
+
+        <!--Fiz das duas formas abaixo, pra, caso de estudo-->
+        <div class="result-display" *ngIf="resultado">
+            <p> Seu resultado está abaixo</p>
+
+        </div>
+
+        @if (resultado) {
+            <div class="result-display">
+                <p>{{resultado}}: <span id="result"></span></p>
+            </div>
+        } @else {
+            <div class="result-display">
+                <p>Seu resultado aparecerá aqui.</p>
+            </div>
+        }
+    </div>
+</div>

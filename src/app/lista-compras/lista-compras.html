@@ -13,6 +13,7 @@
             <tr>
                 <th>#</th>
                 <th>Item</th>
+                <th>Ação</th>
                 <th></th>
             </tr>
         </thead>
@@ -27,6 +28,11 @@
                     <span [ngClass]="{'item-riscado': elemento.comprado}">
                         {{elemento.nome}}
                     </span>
+                </td>
+                <td>
+                   <button type="button" class="btn-remover" (click)="excluirItem(elemento.id)">
+                    X
+                   </button> 
                 </td>
                 <td>
                     <input type="checkbox" (click)="riscarItem(elemento)" [checked]="elemento.comprado"/>

@@ -16,11 +16,14 @@ export class ListaCompras {
   adicionarItem(){
     let itemLista = new ItemLista();
 
+    /*Mudando a lógica pra adicionar o id, ontem, caso não tenha preenchimento, vai ser 1, se não, ele pega o máximo dos ids e adiciona mais 1*/ 
     itemLista.nome = this.nome;
-    itemLista.id = this.lista.length + 1;
+    const ids = this.lista.map(item => item.id).filter((id): id is number => id !== undefined);
+    const novoId = this.lista.length === 0 ? 1 : Math.max(...ids) + 1;
 
     this.lista.push(itemLista);
 
+    itemLista.id = novoId;
     this.nome = '';
 
     console.table(this.lista);
@@ -32,5 +35,10 @@ export class ListaCompras {
 
   limparLista(){
     this.lista = [];
+  }
+
+  excluirItem(id?: number){
+    if(id === undefined) return;
+    this.lista = this.lista.filter(item => item.id !== id);
   }
 }

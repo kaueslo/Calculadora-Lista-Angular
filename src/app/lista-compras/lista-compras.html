@@ -4,6 +4,8 @@
     <form #frm="ngForm" class="add-item-form" (ngSubmit)="adicionarItem()">
         <input type="text" id="nome" name="nome" [(ngModel)]="nome" placeholder="Digite o nome do item" />
         <button type="submit">Adicionar</button>
+
+        <button type="button" (click)="limparLista()">Limpar Lista</button>
     </form>
 
     <table>
@@ -16,10 +18,19 @@
         </thead>
         <tbody>
             @for ( elemento of lista; track elemento.id) {
-                <tr>
-                <td>{{elemento.id}}</td>
-                <td>{{elemento.nome}}</td>
-                <td><input type="checkbox" /></td>
+            <tr>
+                <td>
+                    {{elemento.id}}
+                </td>
+               <!--ngClass só adiciona o risco do css, se a propriedade atender a requisição-->
+                <td>
+                    <span [ngClass]="{'item-riscado': elemento.comprado}">
+                        {{elemento.nome}}
+                    </span>
+                </td>
+                <td>
+                    <input type="checkbox" (click)="riscarItem(elemento)" [checked]="elemento.comprado"/>
+                </td>
             </tr>
             } @empty {
                 <tr colspan="3">

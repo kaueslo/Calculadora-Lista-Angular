@@ -26,4 +26,11 @@ export class ListaCompras {
     console.table(this.lista);
   }
 
+  riscarItem(ItemLista: ItemLista){
+    ItemLista.comprado = !ItemLista.comprado;
+  }
+
+  limparLista(){
+    this.lista = [];
+  }
 }
